@@ -1,0 +1,13 @@
+import { useEffect, type ReactNode } from 'react'
+import { handleAuthCallback } from '@netlify/identity'
+
+const authHashPattern =
+  /^#(confirmation_token|recovery_token|invite_token|email_change_token|access_token)=/
+
+export function CallbackHandler({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    if (authHashPattern.test(window.location.hash)) void handleAuthCallback()
+  }, [])
+
+  return children
+}
